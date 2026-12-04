@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico & Hardware | Mendoza</title>
+    <!-- Enlace a la hoja de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Tokio.HW<span> MDZ</span></div>
+            <ul class="nav-links">
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#presupuesto">Presupuesto</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+        <h1>Reparación y Mantenimiento de Hardware</h1>
+        <p>Diagnóstico preciso para PC, notebooks, consolas y dispositivos móviles.</p>
+        <a href="#presupuesto" class="btn-principal">Calcular Presupuesto</a>
+    </section>
+
+    <!-- Sección de Servicios con filtro en JS -->
+    <section id="servicios" class="contenedor">
+        <h2>Nuestros Servicios</h2>
+        
+        <!-- Botones para filtrar con JavaScript -->
+        <div class="filtros">
+            <button class="btn-filtro activo" data-categoria="todos">Todos</button>
+            <button class="btn-filtro" data-categoria="pc">PC y Notebooks</button>
+            <button class="btn-filtro" data-categoria="consolas">Consolas</button>
+            <button class="btn-filtro" data-categoria="movil">Celulares</button>
+        </div>
+
+        <div class="grid-servicios" id="lista-servicios">
+            <article class="card" data-categoria="pc">
+                <h3>Mantenimiento Térmico</h3>
+                <p>Limpieza interna profunda, cambio de pasta térmica de alto rendimiento y thermal pads.</p>
+                <span class="precio">Desde $45.000</span>
+            </article>
+
+            <article class="card" data-categoria="pc">
+                <h3>Recuperación de Datos</h3>
+                <p>Rescate de información en discos rígidos (HDD) y unidades SSD con fallos lógicos o físicos.</p>
+                <span class="precio">Desde $50.000</span>
+            </article>
+
+            <article class="card" data-categoria="consolas">
+                <h3>Service PlayStation / Xbox</h3>
+                <p>Limpieza de sistema de refrigeración, mantenimiento de metal líquido y reparación de puertos HDMI.</p>
+                <span class="precio">Desde $70.000</span>
+            </article>
+
+            <article class="card" data-categoria="movil">
+                <h3>Cambio de Módulo / Pantalla</h3>
+                <p>Reemplazo de pantallas rotas, baterías y pines de carga con repuestos testeados.</p>
+                <span class="precio">Consultar modelo</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- Asistente interactivo de Pre-Diagnóstico -->
+    <section id="presupuesto" class="contenedor">
+        <h2>Asistente de Pre-Diagnóstico</h2>
+        <div class="calculadora-box">
+            <label for="categoria-equipo">1. Tipo de equipo:</label>
+            <select id="categoria-equipo">
+                <option value="">-- Seleccioná una categoría --</option>
+                <option value="pc">Computadora / Notebook</option>
+                <option value="celular">Celular / Smartphone</option>
+                <option value="consola">Consola de Videojuegos</option>
+            </select>
+
+            <label for="tipo-servicio">2. Servicio o falla principal:</label>
+            <select id="tipo-servicio" disabled>
+                <option value="">-- Primero elegí el equipo --</option>
+            </select>
+
+            <label for="modelo-equipo">3. Marca y modelo (opcional):</label>
+            <input type="text" id="modelo-equipo" placeholder="Ej: Lenovo Ideapad 3, PS4 Slim, Samsung A54...">
+
+            <button id="btn-generar" class="btn-principal">Armar Resumen para Cotizar</button>
+            
+            <div id="box-resultado" style="display: none; margin-top: 1rem;">
+                <p id="texto-resumen" class="resultado" style="color: #f8fafc; font-weight: normal; margin-bottom: 0.8rem;"></p>
+                <a id="btn-whatsapp" href="#" target="_blank" class="btn-principal" style="background-color: #22c55e; width: 100%; text-align: center;">Consultar por WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section id="contacto" class="contenedor">
+        <h2>Solicitar Turno</h2>
+        <form id="form-contacto" class="formulario">
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+            <input type="text" id="equipo-detalle" placeholder="Modelo de equipo y falla (ej: Lenovo Ideapad no enciende)" required>
+            <button type="submit" class="btn-principal">Enviar Consulta</button>
+        </form>
+        <p id="mensaje-enviado" class="exito"></p>
+    </section>
+
+    <footer>
+        <p>Desarrollado para Prácticas Profesionalizantes - 2026</p>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript al final del body -->
+    <script src="script.js"></script>
+</body>
+</html>
