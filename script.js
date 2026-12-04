@@ -65,3 +65,20 @@
         btnWhatsapp.href = `https://wa.me/5492612739852?text=${encodeURIComponent(mensaje)}`;
         boxResultado.style.display = 'block';
     });
+    // 3. MANEJO DEL FORMULARIO DE CONTACTO
+    const formulario = document.getElementById('form-contacto');
+    const mensajeEnviado = document.getElementById('mensaje-enviado');
+
+    formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+
+        const nombre = document.getElementById('nombre').value.trim();
+        const detalle = document.getElementById('equipo-detalle').value.trim();
+
+        const textoWhatsapp = `Hola! Soy ${nombre}. Quiero hacer una consulta por: ${detalle}`;
+        
+        mensajeEnviado.textContent = `¡Gracias ${nombre}! Redirigiendo a WhatsApp...`;
+        window.open(`https://wa.me/5492612739852?text=${encodeURIComponent(textoWhatsapp)}`, '_blank');
+        
+        formulario.reset();
+    });
